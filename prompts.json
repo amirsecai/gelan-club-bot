@@ -1,0 +1,42 @@
+{
+  "math": [
+    {
+      "title": "Divisibility & Remainders",
+      "question": "Find the remainder when 7^2026 is divided by 100.",
+      "hint": "Check Euler's totient phi(100) = 40, or look at the cycle of the last two digits of powers of 7.",
+      "solution": "7^4 = 2401 ≡ 1 (mod 100). Since 2026 = 4 × 506 + 2, 7^2026 ≡ (7^4)^506 × 7^2 ≡ 1 × 49 = 49 (mod 100)."
+    },
+    {
+      "title": "Combinatorics Quick-Check",
+      "question": "How many 4-digit numbers can be formed using the digits {1, 2, 3, 4, 5} without repetition such that the number is divisible by 4?",
+      "hint": "A number is divisible by 4 if and only if its last two digits form a number divisible by 4.",
+      "solution": "Valid 2-digit endings from {1..5} without repetition: 12, 24, 32, 52 (4 choices). For each ending, the first two digits can be chosen from the remaining 3 digits in 3 × 2 = 6 ways. Total = 4 × 6 = 24."
+    },
+    {
+      "title": "Mental Arithmetic Sprint",
+      "question": "Compute 997 × 994 mentally without a calculator, and explain the base-1000 shortcut.",
+      "hint": "Write both numbers as (1000 - a) and (1000 - b).",
+      "solution": "Deficits from 1000 are 3 and 6. Left part: 997 - 6 = 991. Right part: 3 × 6 = 018. Answer: 991,018."
+    }
+  ],
+  "cyber_ai": [
+    {
+      "title": "Recon & Enumeration Drill",
+      "question": "During a CTF web challenge, you find an endpoint `/fetch?url=` that returns server-side HTTP responses. What vulnerability class is this, and what internal targets would you test first?",
+      "hint": "Think about requests originating from the backend server itself and cloud/local metadata interfaces.",
+      "solution": "Server-Side Request Forgery (SSRF). First targets: `http://127.0.0.1` (localhost services/ports), `http://[::1]`, and cloud metadata endpoints like `http://169.254.169.254/latest/meta-data/`."
+    },
+    {
+      "title": "Packet Forensics Check",
+      "question": "In Wireshark, you see repeated DNS queries with unusually long random-looking Base64/hex subdomains to a single domain. What technique is likely happening?",
+      "hint": "Attackers use allowed outbound protocols when direct HTTP/TCP is blocked.",
+      "solution": "DNS Tunneling (data exfiltration or C2 communication encoded inside DNS TXT/A queries)."
+    },
+    {
+      "title": "AI Security Briefing: Prompt Injection",
+      "question": "Why is indirect prompt injection (hidden instructions inside a webpage or PDF summarized by an LLM agent) harder to defend against than direct user jailbreaks?",
+      "hint": "Consider how an LLM separates system instructions from untrusted external data.",
+      "solution": "LLMs process system prompts and retrieved external text in the same token stream without hardware-level privilege separation, so untrusted data can hijack tool calls."
+    }
+  ]
+}
