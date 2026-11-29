@@ -65,9 +65,18 @@ def get_state() -> dict:
 
 async def is_group_admin(update: Update, context: ContextTypes.DEFAULT_TYPE) -> bool:
     chat = update.effective_chat
+    msg = update.effective_message
     user = update.effective_user
-    if not chat or not user:
+    if not chat:
         return False
+    # Anonymous admins or messages sent as the group/linked channel have sender_chat
+    if msg and msg.sender_chat and msg.sender_chat.id == chat.id:
+        return True
+    if not user or user.is_bot:
+        return False
+    # Telegram's built-in GroupAnonymousBot (1087968824) represents anonymous admins
+    if user.id == 1087968824:
+        return True
     member = await context.bot.get_chat_member(chat.id, user.id)
     return member.status in (ChatMemberStatus.ADMINISTRATOR, ChatMemberStatus.OWNER)
 
@@ -157,6 +166,8 @@ async def cmd_reveal(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
 
 
 async def cmd_postnow(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    if not update.message or not update.effective_chat:
+        return
     if not await is_group_admin(update, context):
         await update.message.reply_text("Only group admins can trigger /postnow.")
         return
